@@ -9,15 +9,18 @@
   --gcw-day-bg: transparent;
 }
 
-/* 日付の数字（セル自身と、その中の見出し・ボタン）。設定でオフのときは html に gcw-no-text が付く */
-:root:not(.gcw-no-text) .gcw-sat, :root:not(.gcw-no-text) .gcw-sat > h2, :root:not(.gcw-no-text) .gcw-sat h2 *, :root:not(.gcw-no-text) .gcw-sat [role="button"] > span { color: var(--gcw-sat-text) !important; }
-:root:not(.gcw-no-text) .gcw-sun, :root:not(.gcw-no-text) .gcw-sun > h2, :root:not(.gcw-no-text) .gcw-sun h2 *, :root:not(.gcw-no-text) .gcw-sun [role="button"] > span { color: var(--gcw-sun-text) !important; }
-:root:not(.gcw-no-text) .gcw-hol, :root:not(.gcw-no-text) .gcw-hol > h2, :root:not(.gcw-no-text) .gcw-hol h2 *, :root:not(.gcw-no-text) .gcw-hol [role="button"] > span { color: var(--gcw-hol-text) !important; }
+/* 日付の数字（当日を除く。セル自身と、その中の見出し・ボタン）。設定でオフのときは html に gcw-no-text が付く */
+:root:not(.gcw-no-text) .gcw-sat:not(.gcw-today), :root:not(.gcw-no-text) .gcw-sat:not(.gcw-today) > h2, :root:not(.gcw-no-text) .gcw-sat:not(.gcw-today) h2 *, :root:not(.gcw-no-text) .gcw-sat:not(.gcw-today) [role="button"] > span { color: var(--gcw-sat-text) !important; }
+:root:not(.gcw-no-text) .gcw-sun:not(.gcw-today), :root:not(.gcw-no-text) .gcw-sun:not(.gcw-today) > h2, :root:not(.gcw-no-text) .gcw-sun:not(.gcw-today) h2 *, :root:not(.gcw-no-text) .gcw-sun:not(.gcw-today) [role="button"] > span { color: var(--gcw-sun-text) !important; }
+:root:not(.gcw-no-text) .gcw-hol:not(.gcw-today), :root:not(.gcw-no-text) .gcw-hol:not(.gcw-today) > h2, :root:not(.gcw-no-text) .gcw-hol:not(.gcw-today) h2 *, :root:not(.gcw-no-text) .gcw-hol:not(.gcw-today) [role="button"] > span { color: var(--gcw-hol-text) !important; }
 
 /* 曜日の文字（土・日など）。設定でオフのときは html に gcw-no-weekday が付く */
 :root:not(.gcw-no-weekday) .gcw-wd-sat { color: var(--gcw-sat-text) !important; }
 :root:not(.gcw-no-weekday) .gcw-wd-sun { color: var(--gcw-sun-text) !important; }
 :root:not(.gcw-no-weekday) .gcw-wd-hol { color: var(--gcw-hol-text) !important; }
+
+/* 当日：文字色はカレンダー本来のもの（青丸に白文字）のままにして、太字にする */
+.gcw-today > h2, .gcw-today h2 *, .gcw-today [role="button"] > span { font-weight: 700 !important; }
 
 /* 背景（設定でオンにしたときだけ色が入る） */
 .gcw-sat { background-color: var(--gcw-sat-bg) !important; }

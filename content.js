@@ -36,6 +36,12 @@
     return String(n).padStart(2, "0");
   }
 
+  function isToday(el) {
+    const d = decodeDateKey(el.getAttribute("data-datekey"));
+    const t = new Date();
+    return !!d && d.year === t.getFullYear() && d.month === t.getMonth() + 1 && d.day === t.getDate();
+  }
+
   function classify(el) {
     const d = decodeDateKey(el.getAttribute("data-datekey"));
     if (!d) return null;
@@ -77,7 +83,8 @@
   function paintWeekdays() {
     document.querySelectorAll('[role="columnheader"]').forEach((header) => {
       const dk = header.closest("[data-datekey]") || header.querySelector("[data-datekey]");
-      const dateCls = dk ? classify(dk) : null;
+      // 当日はカレンダー本来の表示（青丸に白文字など）を残すので色を付けない
+      const dateCls = dk && !isToday(dk) ? classify(dk) : null;
       for (const el of [header, ...header.querySelectorAll("*")]) {
         if (el.childElementCount > 0) continue; // 文字を直接持つ要素だけ
         const cls = weekdayClass(el.textContent, dateCls, !!dk);
@@ -89,6 +96,7 @@
   function paint() {
     document.querySelectorAll("[data-datekey]").forEach((el) => {
       setClass(el, classify(el), CLASSES);
+      el.classList.toggle("gcw-today", isToday(el));
     });
     paintWeekdays();
   }
@@ -170,6 +178,9 @@
       childList: true,
       subtree: true,
     });
+
+    // 日付が変わったときに「当日」を付け替える
+    setInterval(schedulePaint, 60 * 1000);
 
     // 設定画面で変更されたら即反映
     chrome.storage.onChanged.addListener((changes, area) => {
