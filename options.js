@@ -1,9 +1,11 @@
 const DEFAULTS = {
-  satColor: "#1a73e8",
-  sunColor: "#d93025",
-  holColor: "#d93025",
+  satColor: "#669df6", // 薄めの青
+  sunColor: "#ee675c", // 薄めの赤
+  holColor: "#ee675c",
+  dayColor: "#9aa0a6", // 平日の背景（灰色）
   colorNumbers: true,
-  colorBackground: false,
+  colorWeekdays: true,
+  colorBackground: true,
   opacity: 12,
   useHolidays: true,
 };
@@ -30,9 +32,17 @@ function render(s) {
   }
   $("opacityVal").textContent = `${s.opacity}%`;
   $("opacity").disabled = !s.colorBackground;
+  $("pDay").style.background = s.colorBackground ? rgba(s.dayColor, s.opacity) : "";
   paintPreview($("pSat"), s.satColor, s);
   paintPreview($("pSun"), s.sunColor, s);
   paintPreview($("pHol"), s.holColor, s, s.useHolidays);
+  for (const [id, hex, on] of [
+    ["wSat", s.satColor, true],
+    ["wSun", s.sunColor, true],
+    ["wHol", s.holColor, s.useHolidays],
+  ]) {
+    $(id).style.color = on && s.colorWeekdays ? hex : "";
+  }
 }
 
 function current() {

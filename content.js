@@ -5,11 +5,13 @@
 
 (() => {
   const DEFAULTS = {
-    satColor: "#1a73e8",
-    sunColor: "#d93025",
-    holColor: "#d93025",
+    satColor: "#669df6", // 薄めの青
+    sunColor: "#ee675c", // 薄めの赤
+    holColor: "#ee675c",
+    dayColor: "#9aa0a6", // 平日の背景（灰色）
     colorNumbers: true, // 日付の数字に色
-    colorBackground: false, // 背景に色
+    colorWeekdays: true, // 曜日（土・日など）の文字に色
+    colorBackground: true, // 背景に色
     opacity: 12, // 背景の濃さ %
     useHolidays: true,
   };
@@ -42,20 +44,53 @@
     const dow = new Date(d.year, d.month - 1, d.day).getDay();
     if (dow === 0) return "gcw-sun";
     if (dow === 6) return "gcw-sat";
-    return null;
+    return "gcw-day";
   }
 
   // ---------- 色付け ----------
-  const CLASSES = ["gcw-sat", "gcw-sun", "gcw-hol"];
+  const CLASSES = ["gcw-sat", "gcw-sun", "gcw-hol", "gcw-day"];
+
+  function setClass(el, cls, classes) {
+    for (const c of classes) {
+      if (c !== cls && el.classList.contains(c)) el.classList.remove(c);
+    }
+    if (cls && !el.classList.contains(cls)) el.classList.add(cls);
+  }
+
+  // ---------- 曜日の見出し ----------
+  // 月表示の「日 月 火 …」や、週表示の列見出しにある曜日名に色を付ける。
+  // 見出しに日付があればそれで判定（祝日も分かる）、なければ曜日名の文字で判定する。
+  const WD_CLASSES = ["gcw-wd-sat", "gcw-wd-sun", "gcw-wd-hol"];
+  const WEEKDAY_RE = /^[(（]?([日月火水木金土](曜日?)?|(sun|mon|tue|wed|thu|fri|sat)[a-z]*\.?)[)）]?$/i;
+  const SUN_RE = /^[(（]?(日(曜日?)?|sun(day)?\.?)[)）]?$/i;
+  const SAT_RE = /^[(（]?(土(曜日?)?|sat(urday)?\.?)[)）]?$/i;
+
+  function weekdayClass(text, dateCls, hasDate) {
+    const t = text.trim();
+    if (!WEEKDAY_RE.test(t)) return null;
+    if (hasDate) return dateCls === "gcw-day" ? null : dateCls;
+    if (SUN_RE.test(t)) return "gcw-sun";
+    if (SAT_RE.test(t)) return "gcw-sat";
+    return null;
+  }
+
+  function paintWeekdays() {
+    document.querySelectorAll('[role="columnheader"]').forEach((header) => {
+      const dk = header.closest("[data-datekey]") || header.querySelector("[data-datekey]");
+      const dateCls = dk ? classify(dk) : null;
+      for (const el of [header, ...header.querySelectorAll("*")]) {
+        if (el.childElementCount > 0) continue; // 文字を直接持つ要素だけ
+        const cls = weekdayClass(el.textContent, dateCls, !!dk);
+        setClass(el, cls && cls.replace("gcw-", "gcw-wd-"), WD_CLASSES);
+      }
+    });
+  }
 
   function paint() {
     document.querySelectorAll("[data-datekey]").forEach((el) => {
-      const cls = classify(el);
-      for (const c of CLASSES) {
-        if (c !== cls && el.classList.contains(c)) el.classList.remove(c);
-      }
-      if (cls && !el.classList.contains(cls)) el.classList.add(cls);
+      setClass(el, classify(el), CLASSES);
     });
+    paintWeekdays();
   }
 
   let scheduled = false;
@@ -79,10 +114,12 @@
   function applyColors() {
     const root = document.documentElement.style;
     document.documentElement.classList.toggle("gcw-no-text", !settings.colorNumbers);
+    document.documentElement.classList.toggle("gcw-no-weekday", !settings.colorWeekdays);
     for (const [key, hex] of [
       ["sat", settings.satColor],
       ["sun", settings.sunColor],
       ["hol", settings.holColor],
+      ["day", settings.dayColor],
     ]) {
       root.setProperty(`--gcw-${key}-text`, hex);
       root.setProperty(
