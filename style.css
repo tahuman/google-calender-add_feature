@@ -1,0 +1,19 @@
+/* 色は content.js が設定画面の値から CSS 変数として流し込みます */
+:root {
+  --gcw-sat-text: #1a73e8;
+  --gcw-sun-text: #d93025;
+  --gcw-hol-text: #d93025;
+  --gcw-sat-bg: transparent;
+  --gcw-sun-bg: transparent;
+  --gcw-hol-bg: transparent;
+}
+
+/* 日付の数字（セル自身と、その中の見出し・ボタン）。設定でオフのときは html に gcw-no-text が付く */
+:root:not(.gcw-no-text) .gcw-sat, :root:not(.gcw-no-text) .gcw-sat > h2, :root:not(.gcw-no-text) .gcw-sat h2 *, :root:not(.gcw-no-text) .gcw-sat [role="button"] > span { color: var(--gcw-sat-text) !important; }
+:root:not(.gcw-no-text) .gcw-sun, :root:not(.gcw-no-text) .gcw-sun > h2, :root:not(.gcw-no-text) .gcw-sun h2 *, :root:not(.gcw-no-text) .gcw-sun [role="button"] > span { color: var(--gcw-sun-text) !important; }
+:root:not(.gcw-no-text) .gcw-hol, :root:not(.gcw-no-text) .gcw-hol > h2, :root:not(.gcw-no-text) .gcw-hol h2 *, :root:not(.gcw-no-text) .gcw-hol [role="button"] > span { color: var(--gcw-hol-text) !important; }
+
+/* 背景（設定でオンにしたときだけ色が入る） */
+.gcw-sat { background-color: var(--gcw-sat-bg) !important; }
+.gcw-sun { background-color: var(--gcw-sun-bg) !important; }
+.gcw-hol { background-color: var(--gcw-hol-bg) !important; }
