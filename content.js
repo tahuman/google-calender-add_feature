@@ -84,7 +84,7 @@
   function paintWeekdays() {
     document.querySelectorAll('[role="columnheader"]').forEach((header) => {
       const dk = header.closest("[data-datekey]") || header.querySelector("[data-datekey]");
-      // 当日はカレンダー本来の表示（青丸に白文字など）を残すので色を付けない
+      // 当日は style.css で黒の太字にするので、ここでは色を付けない
       const dateCls = dk && !isToday(dk) ? classify(dk) : null;
       for (const el of [header, ...header.querySelectorAll("*")]) {
         if (el.childElementCount > 0) continue; // 文字を直接持つ要素だけ
