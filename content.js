@@ -9,6 +9,7 @@
     sunColor: "#ee675c", // 薄めの赤
     holColor: "#ee675c",
     dayColor: "#9aa0a6", // 平日の背景（灰色）
+    todayColor: "#fbbc04", // 当日の背景（黄色）
     colorNumbers: true, // 日付の数字に色
     colorWeekdays: true, // 曜日（土・日など）の文字に色
     colorBackground: true, // 背景に色
@@ -128,6 +129,7 @@
       ["sun", settings.sunColor],
       ["hol", settings.holColor],
       ["day", settings.dayColor],
+      ["today", settings.todayColor],
     ]) {
       root.setProperty(`--gcw-${key}-text`, hex);
       root.setProperty(

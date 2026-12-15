@@ -7,6 +7,7 @@
   --gcw-sun-bg: transparent;
   --gcw-hol-bg: transparent;
   --gcw-day-bg: transparent;
+  --gcw-today-bg: transparent;
 }
 
 /* 日付の数字（当日を除く。セル自身と、その中の見出し・ボタン）。設定でオフのときは html に gcw-no-text が付く */
@@ -27,3 +28,5 @@
 .gcw-sun { background-color: var(--gcw-sun-bg) !important; }
 .gcw-hol { background-color: var(--gcw-hol-bg) !important; }
 .gcw-day { background-color: var(--gcw-day-bg) !important; }
+/* 当日は曜日の背景より優先（後に書いて上書き） */
+.gcw-today { background-color: var(--gcw-today-bg) !important; }

@@ -3,6 +3,7 @@ const DEFAULTS = {
   sunColor: "#ee675c", // 薄めの赤
   holColor: "#ee675c",
   dayColor: "#9aa0a6", // 平日の背景（灰色）
+  todayColor: "#fbbc04", // 当日の背景（黄色）
   colorNumbers: true,
   colorWeekdays: true,
   colorBackground: true,
